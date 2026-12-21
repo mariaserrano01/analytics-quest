@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics Quest — 3 opciones de diseño oscuro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#0B0A10; --ink:#EDEAF4; --mut:#8E8AA0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:"JetBrains Mono",Menlo,monospace;padding:34px 26px 60px}
+  h1{font-family:"Press Start 2P",monospace;font-size:19px;letter-spacing:1px;line-height:1.7}
+  h1 .accent{color:#8C7FF0}
+  .sub{color:var(--mut);font-size:12.5px;margin:10px 0 38px;max-width:720px;line-height:1.7}
+  .option{margin-bottom:64px}
+  .opt-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+  .opt-num{font-family:"Press Start 2P",monospace;font-size:13px;padding:7px 10px;border-radius:8px}
+  .opt-title{font-size:16px;font-weight:700;letter-spacing:.4px}
+  .opt-desc{color:var(--mut);font-size:12px;margin-bottom:20px;max-width:760px;line-height:1.7}
+  .row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  .panel-label{font-size:10px;letter-spacing:2px;color:var(--mut);text-transform:uppercase;margin:0 0 7px 2px}
+  .phone{width:302px;border-radius:26px;padding:18px 16px 20px;min-height:430px;position:relative;overflow:hidden}
+  .widgetframe{width:302px}
+  .widget{height:142px;border-radius:22px;padding:13px 15px;overflow:hidden;position:relative}
+  .hearts{letter-spacing:2px}
+
+  /* ============ OPTION 1 — ARCADE TERMINAL ============ */
+  .o1 .opt-num{background:#8C7FF0;color:#121016}
+  .o1 .phone,.o1 .widget{background:#131019;border:2px solid #2A2438;box-shadow:0 0 0 1px #000, inset 0 0 60px rgba(140,127,240,.05)}
+  .o1 .chrome{display:flex;align-items:center;gap:5px;margin-bottom:12px}
+  .o1 .chrome i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .o1 .chrome i:nth-child(1){background:#E8615A}.o1 .chrome i:nth-child(2){background:#FFB454}.o1 .chrome i:nth-child(3){background:#7EE081}
+  .o1 .chrome span{margin-left:auto;font-size:9px;color:#8C7FF0;letter-spacing:1px}
+  .o1 .px{font-family:"Press Start 2P",monospace}
+  .o1 .mode{font-size:9px;color:#F0E6D2;letter-spacing:1px}
+  .o1 .mode .lv{color:#8C7FF0}
+  .o1 .lvlbar{display:inline-flex;gap:2px;border:2px solid #8C7FF0;border-radius:4px;padding:2px;margin-left:8px;vertical-align:middle}
+  .o1 .lvlbar i{width:9px;height:7px;background:#2A2438}
+  .o1 .lvlbar i.on{background:#8C7FF0}
+  .o1 .hearts{color:#E8615A;font-size:11px}
+  .o1 .hearts .off{color:#2A2438}
+  .o1 .q{font-size:14.5px;line-height:1.55;color:#F0E6D2;font-weight:500;margin:14px 0 6px}
+  .o1 .comment{color:#6B6580;font-size:11px}
+  .o1 .chip{display:inline-block;border:2px solid #FFB454;color:#FFB454;font-size:8px;font-family:"Press Start 2P",monospace;padding:5px 7px;border-radius:4px;letter-spacing:1px;margin-top:4px}
+  .o1 input,.o1 .fauxinput{width:100%;background:#0C0A12;border:2px solid #2A2438;border-radius:6px;color:#7EE081;font-family:inherit;font-size:13px;padding:11px 12px;margin:12px 0 4px}
+  .o1 .fauxinput::before{content:">_ type your answer";color:#4A4460}
+  .o1 .btn{display:block;width:100%;text-align:center;font-family:"Press Start 2P",monospace;font-size:10px;padding:13px 10px;border-radius:6px;margin-top:11px;letter-spacing:1px}
+  .o1 .btn.primary{background:#8C7FF0;color:#121016;box-shadow:0 4px 0 #4C4390}
+  .o1 .btn.quiet{color:#8E8AA0;font-size:9px;padding:6px}
+  .o1 .dashed{border:none;border-top:2px dashed #2A2438;margin:13px 0}
+  .o1 .vaultrow{display:flex;align-items:center;gap:10px;padding:10px 2px}
+  .o1 .vaultrow .ic{width:30px;height:30px;border:2px solid #FFB454;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  .o1 .vaultrow b{display:block;font-size:8px;font-family:"Press Start 2P",monospace;color:#8C7FF0;letter-spacing:1px;margin-bottom:5px}
+  .o1 .vaultrow code{font-size:12px;color:#F0E6D2}
+  .o1 .keep{margin-left:auto;font-size:7px;font-family:"Press Start 2P",monospace;color:#7EE081;border:2px solid #7EE081;padding:4px 5px;border-radius:4px;flex:none}
+  .o1 .keep.mid{color:#FFB454;border-color:#FFB454}
+  .o1 .keep.new{color:#6B6580;border-color:#2A2438}
+  .o1 .boss{border:2px solid #2A2438;border-radius:10px;padding:13px;margin-top:13px;background:#0C0A12}
+  .o1 .boss .t{font-family:"Press Start 2P",monospace;font-size:9px;color:#F0E6D2;line-height:1.8}
+  .o1 .boss .days{font-family:"Press Start 2P",monospace;font-size:22px;color:#8C7FF0;margin:9px 0 3px}
+  .o1 .boss .days small{font-size:9px;color:#8E8AA0}
+  .o1 .hp{height:10px;border:2px solid #7EE081;border-radius:4px;margin:9px 0 5px;overflow:hidden}
+  .o1 .hp i{display:block;height:100%;background:repeating-linear-gradient(90deg,#7EE081 0 6px,#5CB862 6px 12px)}
+  .o1 .flag{color:#FFB454;font-size:10.5px}
+  .o1 .wq{font-size:12.5px;color:#F0E6D2;line-height:1.5;margin-top:9px;font-weight:500}
+  .o1 .wfoot{position:absolute;left:15px;right:15px;bottom:11px;display:flex;justify-content:space-between;font-family:"Press Start 2P",monospace;font-size:7px;color:#8E8AA0}
+  .o1 .wfoot b{color:#7EE081}
+
+  /* ============ OPTION 2 — PYTHON IDE ============ */
+  .o2 .opt-num{background:#569CD6;color:#101418}
+  .o2 .phone,.o2 .widget{background:#1E1E1E;border:1px solid #333;font-family:"JetBrains Mono",Menlo,monospace}
+  .o2 .tabs{display:flex;gap:2px;margin:-18px -16px 0;background:#252526;padding:0}
+  .o2 .tabs span{font-size:10.5px;color:#888;padding:9px 12px;background:#2D2D2D;border-right:1px solid #1E1E1E}
+  .o2 .tabs span.on{background:#1E1E1E;color:#E8E8E8;border-top:2px solid #569CD6}
+  .o2 .code{font-size:12.5px;line-height:1.85;margin-top:14px}
+  .o2 .ln{color:#555;display:inline-block;width:22px;user-select:none;font-size:11px}
+  .o2 .cm{color:#6A9955}.o2 .kw{color:#C586C0}.o2 .st{color:#CE9178}.o2 .fn{color:#DCDCAA}.o2 .nm{color:#B5CEA8}.o2 .vr{color:#9CDCFE}.o2 .doc{color:#CE9178}
+  .o2 .cursorline{background:#2A2D2E;display:block;margin:0 -16px;padding:0 16px}
+  .o2 input,.o2 .fauxinput{width:100%;background:#252526;border:1px solid #3C3C3C;border-left:3px solid #569CD6;color:#CE9178;font-family:inherit;font-size:13px;padding:10px 12px;margin:12px 0 2px;border-radius:3px}
+  .o2 .fauxinput::before{content:"answer = \2588";color:#CE9178}
+  .o2 .btn{display:inline-block;font-size:12px;padding:9px 16px;border-radius:4px;margin:10px 8px 0 0}
+  .o2 .btn.primary{background:#2EA043;color:#fff;font-weight:700}
+  .o2 .btn.quiet{color:#9CDCFE;border:1px solid #3C3C3C}
+  .o2 .status{position:absolute;left:0;right:0;bottom:0;background:#007ACC;color:#fff;font-size:10px;padding:5px 12px;display:flex;gap:14px}
+  .o2 .status.warn{background:#1E1E1E;border-top:1px solid #333;color:#D7BA7D}
+  .o2 .gutter-ok{color:#2EA043}
+  .o2 .wtitle{display:flex;gap:5px;align-items:center;font-size:10.5px;color:#999;border-bottom:1px solid #333;padding-bottom:8px;margin-bottom:8px}
+  .o2 .wtitle i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .o2 .wtitle i:nth-child(1){background:#FF5F57}.o2 .wtitle i:nth-child(2){background:#FEBC2E}.o2 .wtitle i:nth-child(3){background:#28C840}
+  .o2 .wtitle span{margin-left:4px}
+  .o2 .wcode{font-size:11.5px;line-height:1.75}
+  .o2 .wstat{position:absolute;left:0;right:0;bottom:0;background:#007ACC;color:#fff;font-size:9.5px;padding:4px 12px;display:flex;justify-content:space-between}
+
+  /* ============ OPTION 3 — DRACULA NOTEBOOK ============ */
+  .o3 .opt-num{background:#BD93F9;color:#1B1C26}
+  .o3 .phone,.o3 .widget{background:#282A36;border:1px solid #44475A;font-family:"IBM Plex Mono",Menlo,monospace}
+  .o3 .nb{margin-bottom:12px}
+  .o3 .in{font-size:10px;color:#6272A4;margin-bottom:4px}
+  .o3 .in b{color:#8BE9FD;font-weight:500}
+  .o3 .cell{background:#1E1F29;border:1px solid #44475A;border-left:3px solid #BD93F9;border-radius:6px;padding:11px 13px;font-size:13px;line-height:1.6;color:#F8F8F2}
+  .o3 .cell.outc{border-left-color:#50FA7B;background:#232430}
+  .o3 .pink{color:#FF79C6}.o3 .cyan{color:#8BE9FD}.o3 .grn{color:#50FA7B}.o3 .org{color:#FFB86C}.o3 .pur{color:#BD93F9}.o3 .gray{color:#6272A4}
+  .o3 .tag{display:inline-block;background:#44475A;color:#F8F8F2;font-size:10px;padding:3px 9px;border-radius:999px;margin-right:6px}
+  .o3 .tag.t1{background:rgba(139,233,253,.15);color:#8BE9FD}
+  .o3 .tag.t2{background:rgba(255,121,198,.15);color:#FF79C6}
+  .o3 input,.o3 .fauxinput{width:100%;background:#1E1F29;border:1px solid #44475A;border-radius:8px;color:#50FA7B;font-family:inherit;font-size:13px;padding:11px 12px;margin:10px 0 2px}
+  .o3 .fauxinput::before{content:"In [\00B7]: your answer";color:#6272A4}
+  .o3 .btn{display:inline-block;font-size:12px;font-weight:600;padding:10px 16px;border-radius:999px;margin:10px 8px 0 0}
+  .o3 .btn.primary{background:#BD93F9;color:#1B1C26}
+  .o3 .btn.quiet{color:#8BE9FD;border:1px solid #44475A}
+  .o3 .frm{display:flex;align-items:baseline;justify-content:space-between;padding:9px 2px;border-bottom:1px dashed #44475A}
+  .o3 .frm code{font-size:12.5px;color:#F8F8F2}
+  .o3 .frm small{display:block;color:#6272A4;font-size:10px;margin-top:3px}
+  .o3 .pips{flex:none;margin-left:10px;font-size:11px;letter-spacing:2px;color:#50FA7B}
+  .o3 .pips .off{color:#44475A}
+  .o3 table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+  .o3 th{color:#FF79C6;text-align:left;padding:6px 6px;border-bottom:1px solid #44475A;font-weight:600}
+  .o3 td{color:#F8F8F2;padding:7px 6px;border-bottom:1px solid #353747}
+  .o3 td.big{color:#BD93F9;font-weight:700;font-size:15px}
+  .o3 .wq{font-size:12.5px;line-height:1.55;color:#F8F8F2;margin-top:8px}
+  .o3 .whead{display:flex;justify-content:space-between;font-size:10px;color:#6272A4}
+  .o3 .whead b{color:#BD93F9;font-weight:600}
+  .o3 .wfoot{position:absolute;left:14px;right:14px;bottom:10px;display:flex;justify-content:space-between;font-size:10px;color:#6272A4}
+  .o3 .wfoot b{color:#50FA7B;font-weight:600}
+
+  .note{margin-top:46px;border:1px dashed #333;border-radius:10px;padding:16px 18px;color:var(--mut);font-size:12px;line-height:1.8;max-width:780px}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<h1>ANALYTICS <span class="accent">QUEST</span> — dark redesign</h1>
+<p class="sub">Tres opciones, cada una con los cuatro espacios que pediste: el widget, las flashcards del Daily Quest, el apartado de <b>Fórmulas</b> (las ecuaciones que quieres irte quedando) y el apartado de <b>Exámenes</b> con countdown. El texto del juego queda en inglés como en la spec; nada se implementa hasta que elijas.</p>
+
+<!-- ================= OPTION 1 ================= -->
+<section class="option o1">
+  <div class="opt-head"><span class="opt-num">1</span><span class="opt-title">ARCADE TERMINAL</span></div>
+  <p class="opt-desc">Fiel a tu referencia de Instagram: pixel font, lavanda + crema sobre negro, corazones como días activos de la semana, barra LEVEL para el XP, y cada examen presentado como "boss fight". El más juguetón de los tres.</p>
+  <div class="row">
+    <div>
+      <p class="panel-label">Widget · Home Screen</p>
+      <div class="widgetframe"><div class="widget">
+        <div class="chrome"><i></i><i></i><i></i><span>ANALYTICS QUEST</span></div>
+        <span class="px mode"><span class="lv">LV·01</span></span><span class="lvlbar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+        <span class="hearts" style="float:right">♥♥♥<span class="off">♥♥♥♥</span></span>
+        <p class="wq">Conversion rate for 80 orders on 2,500 visitors?</p>
+        <div class="wfoot"><span>DAILY <b>2/5</b></span><span>MA FINAL <b>12D</b></span></div>
+      </div></div>
+    </div>
+    <div>
+      <p class="panel-label">Daily Quest · flashcard</p>
+      <div class="phone">
+        <div class="chrome"><i></i><i></i><i></i><span>DAILY QUEST 2/5</span></div>
+        <span class="px mode"><span class="lv">LV·01</span></span><span class="lvlbar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+        <span class="hearts" style="float:right">♥♥♥<span class="off">♥♥♥♥</span></span>
+        <p class="comment" style="margin-top:14px">// challenge</p>
+        <p class="q">A funnel shows 2,500 visitors and 80 orders. What is the conversion rate?</p>
+        <span class="chip">MA · FUNNELS</span>
+        <div class="fauxinput"></div>
+        <p class="comment">unit: proportion</p>
+        <span class="btn primary">CHECK ANSWER</span>
+        <hr class="dashed">
+        <span class="btn quiet">SHOW HINT · REVEAL · SKIP</span>
+      </div>
+    </div>
+    <div>
+      <p class="panel-label">Fórmulas · "Formula Vault"</p>
+      <div class="phone">
+        <div class="chrome"><i></i><i></i><i></i><span>FORMULA VAULT 4/12</span></div>
+        <div class="vaultrow"><span class="ic">💰</span><div><b>REVENUE</b><code>R = price × quantity</code></div><span class="keep">KEPT</span></div>
+        <hr class="dashed">
+        <div class="vaultrow"><span class="ic">🎯</span><div><b>CTR</b><code>clicks / impressions</code></div><span class="keep">KEPT</span></div>
+        <hr class="dashed">
+        <div class="vaultrow"><span class="ic">⚡</span><div><b>ELASTICITY</b><code>%ΔQ / %ΔP</code></div><span class="keep mid">LRN</span></div>
+        <hr class="dashed">
+        <div class="vaultrow"><span class="ic">📈</span><div><b>LINEAR REG.</b><code>ŷ = β₀ + β₁x</code></div><span class="keep mid">LRN</span></div>
+        <hr class="dashed">
+        <div class="vaultrow"><span class="ic">🧮</span><div><b>LOG-ODDS</b><code>ln( p / (1−p) )</code></div><span class="keep new">NEW</span></div>
+        <hr class="dashed">
+        <div class="vaultrow"><span class="ic">🌀</span><div><b>K-MEANS</b><code>min Σ‖x−μᵢ‖²</code></div><span class="keep new">NEW</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="panel-label">Exámenes · "Boss fights"</p>
+      <div class="phone">
+        <div class="chrome"><i></i><i></i><i></i><span>BOSS FIGHTS</span></div>
+        <div class="boss">
+          <p class="t">MARKETING ANALYTICS<br>FINAL EXAM</p>
+          <p class="days">12 <small>DAYS LEFT · DEC 2, 9:00</small></p>
+          <div class="hp"><i style="width:68%"></i></div>
+          <p class="comment">scope readiness 68% · 32 cards</p>
+        </div>
+        <div class="boss">
+          <p class="t">SQL · QUIZ 3</p>
+          <p class="days">19 <small>DAYS LEFT · time not provided</small></p>
+          <div class="hp"><i style="width:35%"></i></div>
+          <p class="flag">⚠ synced 9 days ago — refresh scope</p>
+        </div>
+        <span class="btn primary" style="margin-top:16px">TRAIN FOR THIS BOSS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPTION 2 ================= -->
+<section class="option o2">
+  <div class="opt-head"><span class="opt-num">2</span><span class="opt-title">PYTHON IDE</span></div>
+  <p class="opt-desc">El look "así se ve Python": un editor de código oscuro (tipo VS Code) con pestañas <code>daily.py</code>, <code>formulas.py</code> y <code>exams.py</code>, números de línea, colores de sintaxis reales y barra de estado azul con tu XP y el countdown. El más sobrio y "pro" de los tres.</p>
+  <div class="row">
+    <div>
+      <p class="panel-label">Widget · Home Screen</p>
+      <div class="widgetframe"><div class="widget">
+        <div class="wtitle"><i></i><i></i><i></i><span>analytics_quest — daily.py</span></div>
+        <div class="wcode">
+          <span class="cm"># today 2/5 · xp 120 · streak 3</span><br>
+          <span class="vr">q</span> = <span class="st">"CVR for 80 orders / 2,500 visits?"</span><br>
+          <span class="cm">&gt;&gt;&gt; tap to answer</span>
+        </div>
+        <div class="wstat"><span>⚑ main</span><span>MA final: 12d</span></div>
+      </div></div>
+    </div>
+    <div>
+      <p class="panel-label">Daily Quest · flashcard</p>
+      <div class="phone" style="padding-bottom:34px">
+        <div class="tabs"><span class="on">daily.py</span><span>formulas.py</span><span>exams.py</span></div>
+        <div class="code">
+          <span class="ln">1</span><span class="cm"># DAILY QUEST · card 2 of 5 · MA/funnels</span><br>
+          <span class="ln">2</span><span class="kw">def</span> <span class="fn">conversion_rate</span>():<br>
+          <span class="cursorline"><span class="ln">3</span>&nbsp;&nbsp;<span class="doc">"""A funnel shows 2,500 visitors and</span></span>
+          <span class="cursorline"><span class="ln">4</span>&nbsp;&nbsp;<span class="doc">80 orders. What is the conversion rate?"""</span></span>
+          <span class="ln">5</span>&nbsp;&nbsp;<span class="cm"># unit: proportion</span>
+        </div>
+        <div class="fauxinput"></div>
+        <span class="btn primary">▶ Run answer</span><span class="btn quiet">hint</span><span class="btn quiet">reveal</span>
+        <div class="status"><span>⚑ LV 1 · 120 XP</span><span>daily 2/5</span><span>MA 12d</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="panel-label">Fórmulas · formulas.py</p>
+      <div class="phone" style="padding-bottom:34px">
+        <div class="tabs"><span>daily.py</span><span class="on">formulas.py</span><span>exams.py</span></div>
+        <div class="code">
+          <span class="ln">1</span><span class="cm"># keep these — they compound ✦</span><br>
+          <span class="ln"><span class="gutter-ok">✓</span></span><span class="vr">revenue</span> = <span class="vr">price</span> * <span class="vr">qty</span><br>
+          <span class="ln"><span class="gutter-ok">✓</span></span><span class="vr">ctr</span> = <span class="vr">clicks</span> / <span class="vr">impressions</span><br>
+          <span class="ln">4</span><span class="vr">elasticity</span> = <span class="vr">pct_dQ</span> / <span class="vr">pct_dP</span>  <span class="cm"># learning</span><br>
+          <span class="ln">5</span><span class="vr">y_hat</span> = <span class="vr">b0</span> + <span class="vr">b1</span>*<span class="vr">x</span>  <span class="cm"># OLS</span><br>
+          <span class="ln">6</span><span class="vr">log_odds</span> = <span class="fn">ln</span>(<span class="vr">p</span>/(<span class="nm">1</span>-<span class="vr">p</span>))  <span class="cm"># new</span><br>
+          <span class="ln">7</span><span class="vr">kmeans</span>: <span class="fn">min</span> Σ‖<span class="vr">x</span>−<span class="vr">μ</span>ᵢ‖²  <span class="cm"># new</span>
+        </div>
+        <div class="code" style="margin-top:16px">
+          <span class="cm"># tap any line to drill it as a card</span>
+        </div>
+        <div class="status warn"><span>⚠ 2 formulas not practiced in 7+ days</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="panel-label">Exámenes · exams.py</p>
+      <div class="phone" style="padding-bottom:34px">
+        <div class="tabs"><span>daily.py</span><span>formulas.py</span><span class="on">exams.py</span></div>
+        <div class="code">
+          <span class="ln">1</span><span class="cm"># upcoming — from Canvas + Calendar</span><br>
+          <span class="ln">2</span><span class="fn">MA_final</span>&nbsp;&nbsp;<span class="nm">12d</span>  <span class="st">"Dec 2, 9:00"</span><br>
+          <span class="ln">3</span>&nbsp;&nbsp;scope: <span class="nm">32</span> cards · ready <span class="nm">68%</span><br>
+          <span class="ln">4</span><span class="fn">SQL_quiz3</span>&nbsp;<span class="nm">19d</span>  <span class="st">"time not provided"</span><br>
+          <span class="ln">5</span>&nbsp;&nbsp;<span class="cm"># ⚠ synced 9 days ago</span><br>
+          <span class="ln">6</span><br>
+          <span class="ln">7</span><span class="kw">if</span> <span class="vr">days_left</span> &lt; <span class="nm">14</span>:<br>
+          <span class="ln">8</span>&nbsp;&nbsp;<span class="fn">exam_focus</span>(<span class="st">"MA_final"</span>)
+        </div>
+        <span class="btn primary">▶ Start Exam Focus</span>
+        <div class="status"><span>2 exams tracked</span><span>next: MA 12d</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPTION 3 ================= -->
+<section class="option o3">
+  <div class="opt-head"><span class="opt-num">3</span><span class="opt-title">DATA NOTEBOOK (Dracula)</span></div>
+  <p class="opt-desc">Un cuaderno Jupyter oscuro con la paleta Dracula: celdas <code>In&nbsp;[n]</code> / <code>Out&nbsp;[n]</code>, morado/rosa/cian/verde, fórmulas "renderizadas" como salida del notebook y los exámenes como un DataFrame. El más "data scientist" y el más suave a la vista.</p>
+  <div class="row">
+    <div>
+      <p class="panel-label">Widget · Home Screen</p>
+      <div class="widgetframe"><div class="widget">
+        <div class="whead"><b>⬢ analytics quest</b><span>lv 1 · 120 xp</span></div>
+        <p class="in" style="margin-top:9px"><b>In [3]:</b> <span class="gray">daily · 2/5</span></p>
+        <p class="wq">Conversion rate for 80 orders on 2,500 visitors?</p>
+        <div class="wfoot"><span>●●<span style="color:#44475A">●●●</span></span><span>MA final <b>12d</b></span></div>
+      </div></div>
+    </div>
+    <div>
+      <p class="panel-label">Daily Quest · flashcard</p>
+      <div class="phone">
+        <p class="in"><b>In [4]:</b> <span class="gray">DAILY QUEST · 2/5</span></p>
+        <div class="cell">
+          <span class="tag t1">MA</span><span class="tag t2">funnels</span>
+          <p style="margin-top:9px">A funnel shows <span class="org">2,500</span> visitors and <span class="org">80</span> orders. What is the <span class="pink">conversion rate</span>?</p>
+        </div>
+        <div class="fauxinput"></div>
+        <p class="in" style="margin-top:4px"><span class="gray">unit: proportion</span></p>
+        <span class="btn primary">Check answer</span><span class="btn quiet">hint</span><span class="btn quiet">reveal</span>
+        <p class="in" style="margin-top:16px"><b>Out [·]:</b> <span class="gray">feedback appears here — answer, why, main trap, business angle</span></p>
+      </div>
+    </div>
+    <div>
+      <p class="panel-label">Fórmulas · rendered cells</p>
+      <div class="phone">
+        <p class="in"><b>In [7]:</b> <span class="gray">formulas.keep()</span></p>
+        <div class="cell outc">
+          <div class="frm"><div><code><span class="cyan">Revenue</span> = price × qty</code><small>unit economics</small></div><span class="pips">●●●</span></div>
+          <div class="frm"><div><code><span class="cyan">CTR</span> = clicks / impressions</code><small>acquisition</small></div><span class="pips">●●●</span></div>
+          <div class="frm"><div><code><span class="cyan">Elasticity</span> = %ΔQ / %ΔP</code><small>pricing</small></div><span class="pips">●●<span class="off">●</span></span></div>
+          <div class="frm"><div><code><span class="cyan">ŷ</span> = β₀ + β₁x</code><small>linear regression</small></div><span class="pips">●<span class="off">●●</span></span></div>
+          <div class="frm"><div><code><span class="cyan">log-odds</span> = ln(p/(1−p))</code><small>logistic</small></div><span class="pips off"><span class="off">●●●</span></span></div>
+          <div class="frm" style="border:none"><div><code><span class="cyan">k-means</span>: min Σ‖x−μᵢ‖²</code><small>clustering</small></div><span class="pips off"><span class="off">●●●</span></span></div>
+        </div>
+        <p class="in" style="margin-top:10px"><span class="gray"># ●●● = kept · tap one to drill it</span></p>
+      </div>
+    </div>
+    <div>
+      <p class="panel-label">Exámenes · DataFrame</p>
+      <div class="phone">
+        <p class="in"><b>In [9]:</b> <span class="gray">exams.upcoming()</span></p>
+        <div class="cell outc">
+          <table>
+            <tr><th>exam</th><th>days</th><th>scope</th><th>status</th></tr>
+            <tr><td>MA final</td><td class="big">12</td><td>32 cards</td><td><span class="grn">68% ready</span></td></tr>
+            <tr><td>SQL quiz 3</td><td class="big">19</td><td>18 cards</td><td><span class="org">⚠ stale 9d</span></td></tr>
+          </table>
+        </div>
+        <p class="in" style="margin-top:10px"><span class="gray"># "time not provided" and "date needs review" flags stay visible</span></p>
+        <span class="btn primary">Start Exam Focus</span>
+        <p class="in" style="margin-top:14px"><b>Out [9]:</b> <span class="grn">next session targets weakest MA topics first</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="note">
+  <b>Qué pasa cuando elijas:</b> aplico la opción ganadora al widget y a todas las pantallas del app (Daily Quest, Quick Win, Topic Focus, Exam Focus, Campaign Lab, menú), agrego el apartado de Fórmulas como una sección nueva con sus propias cartas y estado "kept / learning / new", y el apartado de Exámenes con este diseño. Puedes mezclar: por ejemplo "la 2 pero con los corazones de la 1". Los emojis de la opción 1 son placeholders — en la versión final serían iconos pixel dibujados.
+</div>
+
+</body>
+</html>
