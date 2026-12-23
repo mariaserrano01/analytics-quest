@@ -34,3 +34,7 @@ The full implementation (single-file Scriptable app with a pure, unit-tested cor
 ## Process
 
 Specified first (schema, acceptance tests, honest-status rules), then built and validated with [Claude Code](https://claude.com/claude-code): 48/48 core assertions passing, content schema validation, and real-WebKit render checks before anything shipped to the phone. The case study documents which decisions were the author's and which components were AI-generated.
+
+---
+
+© 2026 María Camila Serrano López. All rights reserved. This repository is a portfolio showcase: you may view it, but you may not copy, reuse, modify or redistribute its code, text, content, design or methods without written permission. See [LICENSE](LICENSE).
